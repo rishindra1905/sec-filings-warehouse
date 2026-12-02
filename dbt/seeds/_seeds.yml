@@ -1,0 +1,14 @@
+version: 2
+
+seeds:
+  - name: form_8k_item_categories
+    description: Maps each Form 8-K item code to an event category. Item 9.01 (exhibits) is not an event.
+    columns:
+      - name: item
+        data_tests: [unique, not_null]
+  - name: xbrl_concepts
+    description: The XBRL concepts we load, with a friendly metric name. The loader reads this file too.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            columns: [taxonomy, concept]

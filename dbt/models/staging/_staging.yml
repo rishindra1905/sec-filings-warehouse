@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_edgar__companies
+    description: Latest profile per company.
+    columns:
+      - name: cik
+        description: SEC Central Index Key, the company's permanent id on EDGAR.
+        data_tests: [unique, not_null]
+      - name: company_name
+        data_tests: [not_null]
+
+  - name: stg_edgar__filings
+    description: One row per filing, de-duplicated across loads.
+    columns:
+      - name: accession_number
+        data_tests: [unique, not_null]
+      - name: cik
+        data_tests: [not_null]
+      - name: form
+        description: Form type, e.g. 10-K, 10-Q, 8-K, 4.
+        data_tests: [not_null]
+      - name: filing_date
+        data_tests: [not_null]
+
+  - name: stg_edgar__company_facts
+    description: One row per XBRL fact, de-duplicated across loads.
+    columns:
+      - name: fact_id
+        description: Hash of company, concept, unit, period and filing.
+        data_tests: [unique, not_null]
+      - name: value
+        data_tests: [not_null]
+
+  - name: stg_classifier__8k_predictions
+    description: Latest successful prediction per 8-K and classifier.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            columns: [accession_number, classifier]

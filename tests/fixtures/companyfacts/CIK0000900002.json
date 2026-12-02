@@ -1,0 +1,89 @@
+{
+ "cik": 900002,
+ "entityName": "Cedar Peak Software Corp",
+ "facts": {
+  "us-gaap": {
+   "RevenueFromContractWithCustomerExcludingAssessedTax": {
+    "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2026-06-30",
+       "val": 1064000000,
+       "accn": "0000900002-26-000012",
+       "fy": 2026,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-08-21",
+       "start": "2025-07-01"
+      },
+      {
+       "end": "2026-09-30",
+       "val": 284000000,
+       "accn": "0000900002-26-000018",
+       "fy": 2027,
+       "fp": "Q1",
+       "form": "10-Q",
+       "filed": "2026-11-05",
+       "start": "2026-07-01"
+      }
+     ]
+    }
+   },
+   "NetIncomeLoss": {
+    "label": "NetIncomeLoss",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2026-06-30",
+       "val": 151000000,
+       "accn": "0000900002-26-000012",
+       "fy": 2026,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-08-21",
+       "start": "2025-07-01"
+      }
+     ]
+    }
+   },
+   "Assets": {
+    "label": "Assets",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2026-06-30",
+       "val": 3870000000,
+       "accn": "0000900002-26-000012",
+       "fy": 2026,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-08-21"
+      }
+     ]
+    }
+   },
+   "EarningsPerShareDiluted": {
+    "label": "EarningsPerShareDiluted",
+    "description": "",
+    "units": {
+     "USD/shares": [
+      {
+       "end": "2026-06-30",
+       "val": 2.41,
+       "accn": "0000900002-26-000012",
+       "fy": 2026,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-08-21",
+       "start": "2025-07-01"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

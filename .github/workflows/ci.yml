@@ -1,0 +1,66 @@
+# Runs on every push and pull request. Everything uses the sample data in
+# tests/fixtures, so CI needs no secrets, no network calls to SEC and no cloud.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+  dbt-build:
+    # Load the sample data, classify, then build every dbt model and run every test.
+    runs-on: ubuntu-latest
+    env:
+      SEC_SOURCE_MODE: fixtures
+      SEC_WATCHLIST: tests/fixtures/watchlist.csv
+      DUCKDB_PATH: ${{ github.workspace }}/ci.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m sec_pipeline extract-load
+      - run: python -m sec_pipeline classify
+      - run: dbt build --profiles-dir .
+        working-directory: dbt
+      - run: dbt source freshness --profiles-dir .
+        working-directory: dbt
+      - run: dbt docs generate --profiles-dir .
+        working-directory: dbt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs
+          path: |
+            dbt/target/index.html
+            dbt/target/manifest.json
+            dbt/target/catalog.json
+
+  airflow-dag:
+    # Make sure the DAG file imports and is wired in the right order.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: >
+          pip install "apache-airflow==3.2.2"
+          --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.12.txt"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q tests/test_dag.py

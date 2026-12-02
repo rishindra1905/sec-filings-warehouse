@@ -1,0 +1,20 @@
+# Runs Airflow (scheduler, API server and UI in one container) with this repo mounted.
+#   docker compose up --build      then open http://localhost:8080
+# The login password is printed in the logs and saved in airflow-home/simple_auth_manager_passwords.json.generated
+services:
+  airflow:
+    build: .
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AIRFLOW_HOME: /opt/project/airflow-home
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      PROJECT_DIR: /opt/project
+      DUCKDB_PATH: /opt/project/warehouse.duckdb
+    volumes:
+      - .:/opt/project

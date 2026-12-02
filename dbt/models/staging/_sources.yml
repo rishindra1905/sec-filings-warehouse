@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: edgar
+    description: Raw, append-only tables written by the Python loader (sec_pipeline). One row per load, so duplicates are expected.
+    # The loader writes to "raw" in DuckDB and to the "sec_raw" dataset in BigQuery.
+    schema: "{{ 'sec_raw' if target.type == 'bigquery' else 'raw' }}"
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 36, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: companies
+        description: Company profile from EDGAR's submissions endpoint, one row per company per load.
+      - name: filings
+        description: Filing index rows (one per filing per load) from EDGAR's submissions endpoint.
+        columns:
+          - name: accession_number
+            description: EDGAR's unique id for a filing, e.g. 0000320193-26-000106.
+            data_tests: [not_null]
+      - name: company_facts
+        description: XBRL financial facts for the concepts listed in the xbrl_concepts seed.
+      - name: classifications_8k
+        description: 8-K event predictions written by the classify step, one row per filing per classifier per attempt.
+        freshness: null  # only refreshed when new 8-Ks arrive

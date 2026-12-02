@@ -1,0 +1,11 @@
+taxonomy,concept,metric_name,statement,period_type
+us-gaap,Revenues,revenue,income_statement,duration
+us-gaap,RevenueFromContractWithCustomerExcludingAssessedTax,revenue,income_statement,duration
+us-gaap,NetIncomeLoss,net_income,income_statement,duration
+us-gaap,OperatingIncomeLoss,operating_income,income_statement,duration
+us-gaap,EarningsPerShareDiluted,eps_diluted,income_statement,duration
+us-gaap,Assets,total_assets,balance_sheet,instant
+us-gaap,Liabilities,total_liabilities,balance_sheet,instant
+us-gaap,StockholdersEquity,stockholders_equity,balance_sheet,instant
+us-gaap,CashAndCashEquivalentsAtCarryingValue,cash,balance_sheet,instant
+us-gaap,NetCashProvidedByUsedInOperatingActivities,operating_cash_flow,cash_flow,duration

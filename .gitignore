@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.duckdb
+*.duckdb.wal
+.env
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
+airflow-home/
+dbt/.user.yml

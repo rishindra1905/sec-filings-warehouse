@@ -1,0 +1,25 @@
+item,item_title,category
+1.01,Entry into a Material Definitive Agreement,material_agreement
+1.02,Termination of a Material Definitive Agreement,material_agreement
+1.03,Bankruptcy or Receivership,bankruptcy
+1.05,Material Cybersecurity Incidents,cybersecurity_incident
+2.01,Completion of Acquisition or Disposition of Assets,acquisition_disposition
+2.02,Results of Operations and Financial Condition,earnings_results
+2.03,Creation of a Direct Financial Obligation,debt_financing
+2.04,Triggering Events That Accelerate or Increase a Direct Financial Obligation,debt_financing
+2.05,Costs Associated with Exit or Disposal Activities,restructuring_impairment
+2.06,Material Impairments,restructuring_impairment
+3.01,Notice of Delisting or Failure to Satisfy a Continued Listing Rule,listing_securities
+3.02,Unregistered Sales of Equity Securities,listing_securities
+3.03,Material Modification to Rights of Security Holders,listing_securities
+4.01,Changes in Registrant's Certifying Accountant,auditor_change
+4.02,Non-Reliance on Previously Issued Financial Statements,restatement
+5.01,Changes in Control of Registrant,change_in_control
+5.02,Departure or Election of Directors or Officers; Compensatory Arrangements,executive_change
+5.03,Amendments to Articles of Incorporation or Bylaws; Change in Fiscal Year,governance
+5.05,Amendments to the Code of Ethics,governance
+5.07,Submission of Matters to a Vote of Security Holders,shareholder_vote
+5.08,Shareholder Director Nominations,governance
+7.01,Regulation FD Disclosure,reg_fd_disclosure
+8.01,Other Events,other_event
+9.01,Financial Statements and Exhibits,exhibits

@@ -1,0 +1,97 @@
+{
+ "cik": 900003,
+ "entityName": "Lumen Ridge Bancorp",
+ "facts": {
+  "us-gaap": {
+   "NetIncomeLoss": {
+    "label": "NetIncomeLoss",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2025-12-31",
+       "val": 77900000,
+       "accn": "0000900003-26-000002",
+       "fy": 2025,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-03-02",
+       "start": "2025-01-01"
+      },
+      {
+       "end": "2026-09-30",
+       "val": 21400000,
+       "accn": "0000900003-26-000011",
+       "fy": 2026,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2026-11-04",
+       "start": "2026-07-01"
+      }
+     ]
+    }
+   },
+   "Assets": {
+    "label": "Assets",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2025-12-31",
+       "val": 8940000000,
+       "accn": "0000900003-26-000002",
+       "fy": 2025,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-03-02"
+      },
+      {
+       "end": "2026-09-30",
+       "val": 9120000000,
+       "accn": "0000900003-26-000011",
+       "fy": 2026,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2026-11-04"
+      }
+     ]
+    }
+   },
+   "StockholdersEquity": {
+    "label": "StockholdersEquity",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2025-12-31",
+       "val": 902000000,
+       "accn": "0000900003-26-000002",
+       "fy": 2025,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2026-03-02"
+      }
+     ]
+    }
+   },
+   "InterestExpense": {
+    "label": "InterestExpense",
+    "description": "",
+    "units": {
+     "USD": [
+      {
+       "end": "2026-09-30",
+       "val": 31000000,
+       "accn": "0000900003-26-000011",
+       "fy": 2026,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2026-11-04",
+       "start": "2026-07-01"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+# Two targets for the same models:
+#   dev  -> a local DuckDB file (free, no account needed; used by CI)
+#   prod -> BigQuery in your GCP project (run `gcloud auth application-default login` first)
+sec_warehouse:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../warehouse.duckdb') }}"
+      threads: 4
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'set-GCP_PROJECT') }}"
+      dataset: sec
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+      job_execution_timeout_seconds: 300
+      # Guardrail: fail any query that would bill more than 1 GB.
+      maximum_bytes_billed: 1000000000

@@ -1,0 +1,21 @@
+[project]
+name = "sec-filings-warehouse"
+version = "0.1.0"
+description = "Daily SEC EDGAR filings pipeline: Python loader, dbt star schema on DuckDB or BigQuery, Airflow, and a measured 8-K classifier."
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["airflow-home"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long regex rules and long sample sentences read better on one line.
+"sec_pipeline/classify.py" = ["E501"]
+"tests/fixtures/make_fixtures.py" = ["E501"]

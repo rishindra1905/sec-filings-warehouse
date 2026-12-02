@@ -1,0 +1,5 @@
+cik,ticker,company_name
+900001,HRBV,Harborview Logistics Inc.
+900002,CPKS,Cedar Peak Software Corp
+900003,LRBC,Lumen Ridge Bancorp
+999999,MISSING,Company with no data (tests error handling)

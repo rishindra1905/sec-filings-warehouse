@@ -1,0 +1,5 @@
+# Extras for the cloud target and the paid LLM classifier.
+-r requirements.txt
+dbt-bigquery~=1.12.0
+google-cloud-bigquery~=3.47
+anthropic~=2.14

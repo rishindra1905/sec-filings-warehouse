@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: One row per company on the watchlist.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: cik
+        data_type: string
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - name: company_name
+        data_type: string
+      - name: primary_ticker
+        data_type: string
+      - name: primary_exchange
+        data_type: string
+      - name: sic_code
+        description: Standard Industrial Classification code, EDGAR's industry tag.
+        data_type: string
+      - name: sic_description
+        data_type: string
+      - name: entity_type
+        data_type: string
+      - name: state_of_incorporation
+        data_type: string
+      - name: fiscal_year_end
+        description: Month and day the fiscal year ends, as MMDD (e.g. 0930).
+        data_type: string
+
+  - name: dim_date
+    description: Calendar table, 2000 through 2030.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: fct_filings
+    description: One row per filing (all form types). Incremental, merged on accession_number.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: accession_number
+        data_type: string
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - name: cik
+        data_type: string
+        constraints: [{type: not_null}]
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_company'), field: cik}
+      - name: form
+        data_type: string
+        constraints: [{type: not_null}]
+      - name: filing_date
+        data_type: date
+        constraints: [{type: not_null}]
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: report_date
+        data_type: date
+      - name: accepted_at
+        data_type: timestamp
+      - name: items
+        description: Comma-separated 8-K item codes declared by the filer (8-Ks only).
+        data_type: string
+      - name: item_count
+        data_type: int64
+      - name: is_xbrl
+        data_type: bool
+      - name: size_bytes
+        data_type: int64
+      - name: document_url
+        data_type: string
+      - name: _loaded_at
+        data_type: timestamp
+
+  - name: fct_financial_facts
+    description: One row per reported XBRL fact for the tracked concepts. Incremental, merged on fact_id.
+    columns:
+      - name: fact_id
+        data_tests: [unique, not_null]
+      - name: cik
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_company'), field: cik}
+      - name: metric_name
+        data_tests: [not_null]
+      - name: period_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: [instant, duration]}
+
+  - name: fct_8k_events
+    description: One row per 8-K and declared event category, with a one-sentence summary when available.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            columns: [accession_number, category]
+    columns:
+      - name: accession_number
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fct_filings'), field: accession_number}
+
+  - name: mart_quarterly_financials
+    description: Headline metrics per company and period (latest filed value wins, so restatements are reflected).
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            columns: [cik, period_end, period_length]
+
+  - name: llm_8k_eval_by_category
+    description: Precision, recall and F1 of each 8-K classifier per event category, against the filer-declared items.
+    columns:
+      - name: precision
+        data_tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+      - name: recall
+        data_tests: [{value_between: {arguments: {min_value: 0, max_value: 1}}}]
+
+  - name: llm_8k_eval_summary
+    description: One row per classifier with overall quality (micro F1, exact match), latency and token use.
+    columns:
+      - name: classifier
+        data_tests: [unique, not_null]
+
+exposures:
+  - name: filings_dashboard
+    label: SEC filings dashboard (Looker Studio)
+    type: dashboard
+    maturity: low
+    description: Looker Studio report on the BigQuery marts. Add its public link here once it is published.
+    depends_on:
+      - ref('fct_filings')
+      - ref('fct_8k_events')
+      - ref('mart_quarterly_financials')
+      - ref('llm_8k_eval_summary')
+    owner:
+      name: Project owner

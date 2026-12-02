@@ -14,6 +14,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff.lint.per-file-ignores]
 # Long regex rules and long sample sentences read better on one line.

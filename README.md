@@ -103,7 +103,9 @@ run only fetches what is new.
 The loader uses load jobs rather than streaming inserts, so it works in the
 BigQuery free sandbox. Raw tables are partitioned by load date, and the dbt
 profile refuses any query that would bill more than 1 GB. Sandbox tables expire
-after 60 days unless billing is enabled.
+after 60 days unless billing is enabled. The sandbox also blocks DML, so a second
+`dbt build` cannot merge into the incremental facts there; use
+`dbt build --full-refresh` instead.
 
 ## Run it on Airflow
 
@@ -214,9 +216,16 @@ Runs done in December 2026:
   On all 133 filings Haiku scored F1 0.73 (precision 0.62, recall 0.90), at about 1.5 seconds and
   3,300 input tokens per filing. The keyword baseline drops from 0.93 F1 on the sample data to 0.41 on
   real 8-Ks.
+- **BigQuery free sandbox (no billing account), from Windows:** the sample data loaded with load jobs
+  into `sec_raw`, and `dbt build` passed all 54 nodes on BigQuery with the same row counts and
+  classifier scores as DuckDB (exact match 0.80, F1 0.93). The first run caught one test that compared
+  a date with a timestamp, which DuckDB allows and BigQuery does not; it is fixed. A second plain
+  `dbt build` fails in the sandbox ("DML queries are not allowed in the free tier"), and
+  `dbt build --full-refresh` passes.
 - **CI (Ubuntu, Python 3.12):** lint, format, unit tests, the full dbt build on the sample data, and
   the Airflow DAG import test on every push.
-- **Not run yet:** BigQuery, the Airflow DAG in Docker, and the default `claude-opus-5-5` model.
+- **Not run yet:** live SEC data on BigQuery, the Airflow DAG in Docker, and the default
+  `claude-opus-5-5` model.
 
 ## Not done yet
 

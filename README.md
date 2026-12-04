@@ -192,8 +192,33 @@ docker-compose.yml   Airflow in Docker
 .github/workflows/   CI
 ```
 
+## Tested on
+
+Runs done in December 2026:
+
+- **Windows 11, Python 3.11.3:** `py run.py setup`, `py run.py demo` (54 of 54 dbt nodes pass) and
+  `py run.py test` (14 tests; the DAG test is skipped without Airflow installed) pass.
+- **Live SEC EDGAR from Windows:** `py run.py live` loaded the 10 watchlist companies: 26,441 filings
+  dated 2026-01-02 to 2026-12-04, 996 financial facts and 195 quarterly rows. All 54 dbt nodes pass on
+  the real data.
+- **8-K classifier on real filings:** every 2026 8-K from the watchlist (133 filings), with the item
+  headings removed and scored against the items each filer declared. The keyword baseline labeled 50 of
+  them (one `CLASSIFY_BATCH_LIMIT` batch); Claude (`claude-haiku-5-5`) labeled all 133, with no errors.
+  On the 50 filings both labeled:
+
+  | Classifier | Exact match | Precision | Recall | F1 |
+  |---|---|---|---|---|
+  | keywords | 0.12 | 0.33 | 0.54 | 0.41 |
+  | claude-haiku-5-5 | 0.26 | 0.55 | 0.88 | 0.68 |
+
+  On all 133 filings Haiku scored F1 0.73 (precision 0.62, recall 0.90), at about 1.5 seconds and
+  3,300 input tokens per filing. The keyword baseline drops from 0.93 F1 on the sample data to 0.41 on
+  real 8-Ks.
+- **CI (Ubuntu, Python 3.12):** lint, format, unit tests, the full dbt build on the sample data, and
+  the Airflow DAG import test on every push.
+- **Not run yet:** BigQuery, the Airflow DAG in Docker, and the default `claude-opus-5-5` model.
+
 ## Not done yet
 
 - Looker Studio dashboard on the BigQuery marts (the dbt exposure is in place).
 - dbt docs published to GitHub Pages.
-- Results of the Claude classifier on real 8-Ks, to compare with the baseline.

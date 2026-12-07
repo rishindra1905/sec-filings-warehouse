@@ -44,7 +44,7 @@ three **made-up** companies written in EDGAR's exact JSON and HTML formats.
 **Windows (PowerShell)**
 
 ```powershell
-git clone <repo-url>
+git clone https://github.com/rishindra1905/sec-filings-warehouse.git
 cd sec-filings-warehouse
 py run.py setup
 py run.py demo
@@ -53,7 +53,7 @@ py run.py demo
 **macOS / Linux**
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/rishindra1905/sec-filings-warehouse.git
 cd sec-filings-warehouse
 python3 run.py setup
 python3 run.py demo
